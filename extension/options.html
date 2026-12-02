@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" class="options-document">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>插词设置</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="options-page">
+    <header class="options-top">
+      <div class="options-brand">
+        <span class="brand-mark">/</span>
+        <div><strong>插词</strong><small>扩展设置</small></div>
+      </div>
+      <p><i></i>词条与设置保存在本机</p>
+    </header>
+    <div class="options-shell">
+      <aside class="options-sidebar">
+        <p class="options-nav-label">工作台</p>
+        <nav
+          class="options-tabs"
+          role="tablist"
+          aria-label="扩展设置导航"
+          aria-orientation="vertical"
+        >
+          <button
+            type="button"
+            id="options-tab-snippets"
+            data-tab="snippets"
+            class="active"
+            role="tab"
+            aria-label="词条"
+            aria-selected="true"
+            aria-controls="options-panel"
+            tabindex="0"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5ZM8 9h8m-8 5h6"/></svg>
+            <span><strong>词条</strong><small>编辑与钉住</small></span>
+          </button>
+          <button
+            type="button"
+            id="options-tab-sites"
+            data-tab="sites"
+            role="tab"
+            aria-label="站点"
+            aria-selected="false"
+            aria-controls="options-panel"
+            tabindex="-1"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3ZM3 9h18m-5 5h2"/></svg>
+            <span><strong>站点</strong><small>管理启用范围</small></span>
+          </button>
+          <button
+            type="button"
+            id="options-tab-ai"
+            data-tab="ai"
+            role="tab"
+            aria-label="AI 配置"
+            aria-selected="false"
+            aria-controls="options-panel"
+            tabindex="-1"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5Zm3 3v6m4-6v6m4-6v6M8 3v3m8-3v3"/></svg>
+            <span><strong>AI 配置</strong><small>模型与润色语言</small></span>
+          </button>
+          <button
+            type="button"
+            id="options-tab-settings"
+            data-tab="settings"
+            role="tab"
+            aria-label="触发与数据"
+            aria-selected="false"
+            aria-controls="options-panel"
+            tabindex="-1"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9m-7-13v6m-5 4v6"/></svg>
+            <span><strong>触发与数据</strong><small>外观、偏好与备份</small></span>
+          </button>
+        </nav>
+        <p class="options-sidebar-note"><span></span>词条与设置保存在本机</p>
+      </aside>
+      <main
+        class="options-main"
+        id="options-panel"
+        role="tabpanel"
+        aria-labelledby="options-tab-snippets"
+        tabindex="0"
+      >
+        <header class="options-heading">
+          <span class="label" id="options-eyebrow">词条工作台</span>
+          <h1 id="options-title">管理你的表达积木</h1>
+          <p id="options-description">启用、钉住和编辑词条；设置会立即同步到已打开的 AI 页面。</p>
+        </header>
+        <section id="options-content"></section>
+      </main>
+    </div>
+    <footer class="options-footer">
+      <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">隐私政策</a>
+      <span>© 2026 · Made by Genzo</span>
+      <a
+        href="https://x.com/robinham"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X 主页" title="X"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="m5 4 14 16M19 4 5 20"/></svg></a>
+      <a
+        href="https://github.com/bingomu"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub 主页" title="GitHub"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="6" r="2"/><path d="M7 7v10m0-3c5 0 10-1 10-6"/></g></svg></a>
+    </footer>
+    <dialog id="snippet-dialog"></dialog>
+    <div id="toast" class="ext-toast" hidden></div>
+    <script src="options.js"></script>
+  </body>
+</html>

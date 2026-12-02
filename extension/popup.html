@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>插词</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup-page">
+    <main class="popup-shell">
+      <header class="brand-row">
+        <span class="brand-mark">/</span>
+        <div><strong>插词</strong><small>短词条，随手插</small></div>
+        <i id="ready-dot"></i>
+      </header>
+      <section class="site-block">
+        <span class="label">当前站点</span>
+        <div class="host-row">
+          <span id="host-icon">◎</span><b id="hostname">读取中…</b><em id="site-status">—</em>
+        </div>
+      </section>
+      <button id="toggle-site" class="primary-action" disabled>正在读取站点…</button>
+      <p id="notice" class="notice" hidden></p>
+      <div class="popup-setting">
+        <div><b>常用工具条</b><small>点书签展开 5 条常用提示词</small></div>
+        <button id="pin-toggle" class="switch" role="switch"><span></span></button>
+      </div>
+      <footer>
+        <button id="open-options">管理词条与设置 <span>↗</span></button
+        ><small id="popup-version"></small>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "插词",
+  "short_name": "插词",
+  "description": "在已启用网站的写作输入框中，用斜杠查找、插入和复用常用词条。",
+  "version": "0.18.2",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://x.com/*",
+    "https://doubao.com/*",
+    "https://www.doubao.com/*",
+    "https://perplexity.ai/*",
+    "https://chat.deepseek.com/*",
+    "https://kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://tongyi.aliyun.com/*",
+    "https://yiyan.baidu.com/*",
+    "https://yuanbao.tencent.com/*",
+    "https://poe.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://lovart.ai/*",
+    "https://liblib.tv/*",
+    "https://liblib.ai/*",
+    "https://midjourney.com/*",
+    "https://runwayml.com/*",
+    "https://pika.art/*",
+    "https://lumalabs.ai/*",
+    "https://api.openai.com/*",
+    "https://ark.cn-beijing.volces.com/*",
+    "https://openrouter.ai/*",
+    "https://api.deepseek.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background-0.18.2.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "插词",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://x.com/*",
+        "https://doubao.com/*",
+        "https://www.doubao.com/*",
+        "https://perplexity.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://kimi.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://tongyi.aliyun.com/*",
+        "https://yiyan.baidu.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://poe.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://lovart.ai/*",
+        "https://liblib.tv/*",
+        "https://liblib.ai/*",
+        "https://midjourney.com/*",
+        "https://runwayml.com/*",
+        "https://pika.art/*",
+        "https://lumalabs.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
