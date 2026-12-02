@@ -13,7 +13,6 @@ import {
   normalizeAIProviderSettings,
   optimizePromptWithLocalAI,
   optimizeSnippetWithLocalAI,
-  usesOfficialDeepSeek,
   PIN_BAR_THEMES,
   SCOPE_LABELS,
   type AIProviderConfig,
@@ -61,6 +60,11 @@ import {
 import { LOCAL_DISCLOSURE, REMOTE_DISCLOSURE } from "../../src/lib/chaci/privacy";
 import { findSite } from "../../src/lib/chaci/match-site";
 
+import {
+  apiOrigin, KEY_CONSOLES, keyConsoleLinks, keyPlatformName, platformBaseUrl,
+  SILICONFLOW_BASE_URL, type KeyPlatform,
+} from "./provider-keys";
+
 const content = document.querySelector<HTMLElement>("#options-content")!;
 const dialog = document.querySelector<HTMLDialogElement>("#snippet-dialog")!;
 const toast = document.querySelector<HTMLElement>("#toast")!;
@@ -68,8 +72,9 @@ let store: ChaciStore;
 let aiSettings: AIProviderSettings;
 let tab: "snippets" | "sites" | "ai" | "settings" = "snippets";
 let selectedAIProvider: AIProviderId = "local";
-let aiSection: "models" | "inspiration" | "recommendations" =
-  location.hash === "#inspiration" ? "inspiration" : "models";
+let aiSection: "models" | "keys" | "inspiration" | "recommendations" =
+  location.hash === "#keys" ? "keys" : location.hash === "#inspiration" ? "inspiration" : "models";
+let requestedKeyPlatform: KeyPlatform | null = null;
 let query = "";
 let group: "all" | GroupId = "enhance";
 let siteCategory: "all" | SiteCategory = "chat";
@@ -683,6 +688,44 @@ async function runAIAction(action: "test" | "activate") {
   }
 }
 
+function openKeyForm(platform: KeyPlatform | "custom") {
+  aiSection = "models";
+  requestedKeyPlatform = platform === "custom" ? null : platform;
+  selectedAIProvider = platform === "siliconflow" ? "custom" : platform;
+  const config = aiSettings.providers[selectedAIProvider];
+  // Only prefill a new custom connection. Changing an existing destination needs a user edit.
+  if (platform === "siliconflow" && !config.baseUrl && !config.apiKey && !config.model && !config.extraHeaders) {
+    config.baseUrl = SILICONFLOW_BASE_URL;
+  }
+  renderAI();
+  const mismatch = requestedKeyPlatform && apiOrigin(config.baseUrl) !== apiOrigin(platformBaseUrl(requestedKeyPlatform));
+  const field = content.querySelector<HTMLInputElement>(mismatch ? '[data-ai-field="baseUrl"]' : "#ai-api-key");
+  field?.focus({ preventScroll: true });
+  field?.scrollIntoView({ block: "center" });
+}
+
+function renderKeyDirectory(nav: HTMLElement) {
+  const platforms = Object.keys(KEY_CONSOLES) as KeyPlatform[];
+  content.innerHTML = `
+    <section class="ai-config-card keys-directory" aria-labelledby="keys-title">
+      <h2 id="keys-title">获取 API Key</h2>
+      <p>基础插词无需 Key。要用远程 AI，请从下面选择服务。登录官网创建并复制 Key，回到此标签页粘贴，点「保存并激活」。验证会发送示例请求，可能产生费用。</p>
+      ${platforms.map(id => `<section class="keys-entry">
+        <div><h3>${keyPlatformName(id)}</h3><p>${KEY_CONSOLES[id].guide}</p><small>请求地址 <code>${platformBaseUrl(id)}</code></small></div>
+        <div class="keys-actions">${keyConsoleLinks(id)}<button type="button" class="ext-button" data-fill-platform="${id}">回到设置填写</button></div>
+      </section>`).join("")}
+      <section class="keys-entry"><div><h3>其他自定义兼容接口</h3><p>请向该接口的运营方获取专用 Key 和基础地址。各平台分别签发密钥。</p></div><button type="button" class="ext-button" data-fill-platform="custom">填写自定义接口</button></section>
+    </section>`;
+  content.prepend(nav);
+  content.querySelectorAll<HTMLButtonElement>("[data-fill-platform]").forEach(button =>
+    button.addEventListener("click", () => openKeyForm(button.dataset.fillPlatform as KeyPlatform | "custom")));
+  content.querySelectorAll<HTMLAnchorElement>("a[data-key-platform]").forEach(link =>
+    link.addEventListener("click", () => {
+      // Native navigation opens the official console. Prepare the originating tab for the return trip.
+      window.setTimeout(() => openKeyForm(link.dataset.keyPlatform as KeyPlatform), 0);
+    }));
+}
+
 function renderAI() {
   const subnav = document.createElement("nav");
   subnav.className = "ai-subnav";
@@ -690,6 +733,7 @@ function renderAI() {
   subnav.innerHTML = (
     [
       ["models", "模型服务"],
+      ["keys", "获取 API Key"],
       ["inspiration", "场景技能"],
       ["recommendations", "输入推荐"],
     ] as const
@@ -705,6 +749,10 @@ function renderAI() {
       renderAI();
     }),
   );
+  if (aiSection === "keys") {
+    renderKeyDirectory(subnav);
+    return;
+  }
   if (aiSection !== "models") {
     content.innerHTML = "";
     content.append(subnav);
@@ -724,14 +772,10 @@ function renderAI() {
     </section>`;
   if (isRemoteProvider(provider)) {
     const config = aiSettings.providers[provider];
-    const keyHelp = provider === "deepseek" ? `
-      <div class="deepseek-key-help" id="deepseek-key-help" ${usesOfficialDeepSeek(provider, config.baseUrl) ? "" : "hidden"}>
-        <p><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取 DeepSeek API Key</a> 登录官网创建 Key，复制后回到这里粘贴，点击「保存并激活」。验证会调用模型，可能产生费用。</p>
-        <p><a href="https://platform.deepseek.com/top_up" target="_blank" rel="noopener noreferrer">给 DeepSeek 账户充值</a> 余额不足时再充值。基础插词无需 Key。</p>
-      </div>` : "";
+    const keyHelp = `<div class="provider-key-help" id="provider-key-help"></div>`;
     form = `
       <section class="ai-config-card">
-        <div class="ai-config-head"><div><span class="ai-eyebrow">远程 API</span><h2>${meta.label}</h2><p>${meta.description}</p></div>${provider === "deepseek" ? "" : `<a href="${meta.docsUrl}" target="_blank" rel="noopener noreferrer">查看官方接口 ↗</a>`}</div>
+        <div class="ai-config-head"><div><span class="ai-eyebrow">远程 API</span><h2>${meta.label}</h2><p>${meta.description}</p></div></div>
         <div class="ai-form-grid">
           ${aiField("baseUrl", "API 基础地址", config.baseUrl, { full: true, hint: "保存时会按该提供方自动补全接口路径" })}
           <div class="ai-field full"><label for="ai-api-key">API Key</label><div class="secret-input"><input data-ai-field="apiKey" id="ai-api-key" type="password" value="${escapeHtml(config.apiKey)}" placeholder="粘贴 API Key" autocomplete="off" aria-describedby="ai-key-storage"><button type="button" id="toggle-api-key">显示</button></div>${keyHelp}<small id="ai-key-storage">激活成功后保存在本机，扩展未单独加密。词条备份不含密钥。</small></div>
@@ -835,12 +879,31 @@ function renderAI() {
 
   content.querySelectorAll<HTMLButtonElement>("[data-ai-provider]").forEach((button) => {
     button.addEventListener("click", () => {
+      requestedKeyPlatform = null;
       selectedAIProvider = button.dataset.aiProvider as AIProviderId;
       renderAI();
     });
   });
   if (isRemoteProvider(provider)) {
     const config = aiSettings.providers[provider];
+    const refreshKeyHelp = () => {
+      const help = content.querySelector<HTMLElement>("#provider-key-help")!;
+      const origin = apiOrigin(config.baseUrl);
+      const platform = provider === "custom" ? "siliconflow" : provider;
+      const official = origin && origin === apiOrigin(platformBaseUrl(platform));
+      const destination = origin ? `请求将发往 <code>${escapeHtml(origin)}</code>。` : "请先填写服务商提供的 API 基础地址。";
+      if (official) {
+        help.innerHTML = `<p class="key-console-links">${keyConsoleLinks(platform)}</p>
+          <p>登录官网创建并复制 Key，回到这里粘贴并保存。基础插词无需 Key。</p>
+          <p>${destination}${platform === "openrouter" ? "OpenRouter 会将请求转交给所选模型的提供方。" : ""}${KEY_CONSOLES[platform].billing ? "余额不足时再充值。" : ""}</p>`;
+      } else {
+        const expected = requestedKeyPlatform && platform === requestedKeyPlatform
+          ? `该平台的官方基础地址为 <code>${platformBaseUrl(platform)}</code>。已保留原配置，切换前请核对地址、密钥、模型和附加请求头。`
+          : "请使用该地址运营方签发的密钥。";
+        help.innerHTML = `<p>${destination}${expected}</p>`;
+      }
+    };
+    refreshKeyHelp();
     content
       .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
         "[data-ai-field]",
@@ -853,10 +916,7 @@ function renderAI() {
           } else {
             (config[key] as string) = input.value;
           }
-          if (key === "baseUrl" && provider === "deepseek") {
-            const help = content.querySelector<HTMLElement>("#deepseek-key-help");
-            if (help) help.hidden = !usesOfficialDeepSeek(provider, input.value);
-          }
+          if (key === "baseUrl") refreshKeyHelp();
         };
         input.addEventListener("input", update);
         input.addEventListener("change", () => {
@@ -1220,7 +1280,7 @@ Promise.all([readStore(), readAIProviderSettings()])
     store = storeValue;
     aiSettings = aiValue;
     selectedAIProvider = aiSettings.activeProvider;
-    if (location.hash === "#inspiration") tab = "ai";
+    if (aiSection !== "models") tab = "ai";
     render();
   })
   .catch(() => notify("无法读取本地数据"));

@@ -12,7 +12,23 @@
 
 新装自带 7 条通用示例。从 Chrome 工具栏的扩展菜单打开「插词 → 管理词条与设置」，即可新增或编辑自己的词条。如果没有弹出候选，点扩展图标查看当前站点是否已启用，然后刷新网页并回到消息输入框。
 
-## 想用 DeepSeek 润色或翻译
+## 选择远程模型服务
+
+在「管理词条与设置 → AI 配置」点 **获取 API Key**。目录按平台列出申请入口和请求地址。点链接会在新标签页打开官网，插词会准备好对应的配置页。登录官网创建并复制 Key，回到插词粘贴，再点「保存并激活」。
+
+| 想连接的服务 | 在插词选择 | 谁接收请求 |
+| --- | --- | --- |
+| 豆包 | 豆包 · 火山方舟 | 火山方舟，在同一项目里开通模型  [官方指引](https://docs.volcengine.com/docs/ark/api-key?lang=zh) |
+| DeepSeek | DeepSeek | DeepSeek 开放平台  [官方指引](https://api-docs.deepseek.com/zh-cn/quick_start/error_codes/) |
+| OpenAI | OpenAI | OpenAI API 项目  [官方指引](https://developers.openai.com/api/docs) |
+| Claude | Anthropic Claude | Anthropic 的 Claude API 工作区  [官方指引](https://platform.claude.com/docs/en/get-api-key) |
+| Gemini | Google Gemini | Google 的 Gemini API 项目  [官方指引](https://ai.google.dev/gemini-api/docs/api-key) |
+| OpenRouter | OpenRouter | 第三方聚合平台，再路由给实际模型提供方。目录里也可以查余额或充值  [官方指引](https://learn.openrouter.ai/courses/first-request/create-an-api-key) |
+| 硅基流动（中国站） | 自定义兼容接口 | 硅基流动。空配置会预填 `https://api.siliconflow.cn/v1`，已有配置请先核对地址、Key、模型及附加请求头  [官方指引](https://docs.siliconflow.cn/docs/usercases/use-siliconcloud-in-dify) |
+
+首次使用自定义地址时，Chrome 会请你授权访问该服务。其他自定义接口由运营方提供基础地址并签发专用 Key。请在 Key 输入框旁核对实际请求去向。
+
+### 以 DeepSeek 为例
 
 1. 打开「管理词条与设置 → AI 配置 → 模型服务」，选 **DeepSeek**。使用预设的官方地址和默认模型即可。
 2. 在 API Key 输入框旁点「获取 DeepSeek API Key」。登录官网，创建并复制 Key，回到插词粘贴，点「保存并激活」。这一步会发送一条示例请求，可能产生 API 费用；成功后设置页会显示当前已激活的模型。

@@ -1113,20 +1113,20 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
 }
-.deepseek-key-help p {
+.provider-key-help p {
   margin: 0;
   line-height: 1.7;
 }
-.deepseek-key-help p + p {
+.provider-key-help p + p {
   margin-top: 4px;
 }
-.deepseek-key-help a {
+.provider-key-help a {
   display: inline-block;
   color: #d8b8ff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.deepseek-key-help a:focus-visible {
+.provider-key-help a:focus-visible {
   outline: 2px solid #d8b8ff;
   outline-offset: 2px;
 }
@@ -1916,3 +1916,18 @@ button {
 
 .ext-site button[data-action="enabled"] { width: auto; min-width: 4.75em; padding-inline: 10px; font-size: 13px; }
 .options-footer a.privacy-link { width: auto; padding-inline: 10px; font-size: 13px; }
+
+.keys-directory > h2, .keys-entry h3 { margin: 0; }
+.keys-directory > p, .keys-entry p { color: var(--muted); line-height: 1.65; }
+.keys-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding: 18px 0; }
+.keys-entry:last-child { padding-bottom: 0; }
+.keys-entry p { margin: 4px 0; }
+.keys-entry small { color: var(--muted); }
+.keys-entry code, .provider-key-help code { overflow-wrap: anywhere; }
+.keys-actions { display: grid; gap: 7px; justify-items: start; }
+.keys-actions a, .key-console-links a { color: #d8b8ff; text-decoration: underline; text-underline-offset: 3px; }
+.key-console-links { display: flex; gap: 4px 16px; flex-wrap: wrap; }
+.keys-entry a:focus-visible { outline: 2px solid #d8b8ff; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .keys-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; }
+}
