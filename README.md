@@ -2,11 +2,11 @@
 
 在 ChatGPT、DeepSeek 等已启用网站的写作框里，输入斜杠就能找回常用句子。扩展会把选中的词条填进当前草稿，由你决定何时发送。基础插词在本机完成，无需注册、充值或准备 API Key。
 
-[下载 0.18.2 手动安装包](releases/0.18.2/chaci-v0.18.2-manual.zip) · [发行说明](releases/0.18.2/README.md) · [SHA-256 校验和](releases/0.18.2/SHA256SUMS)
+[下载 0.18.2 手动安装包](https://github.com/bingomu/chaci/releases/download/v0.18.2-github/chaci-v0.18.2-manual.zip) · [发行说明](releases/0.18.2/README.md) · [SHA-256 校验和](https://github.com/bingomu/chaci/releases/download/v0.18.2-github/SHA256SUMS)
 
 ## 安装与第一次插词
 
-1. 在电脑上下载上方的手动安装 ZIP。如果 GitHub 显示文件详情，点 **Download raw file** 下载。解压后，把里面的 `chaci` 文件夹放到准备长期保留的位置。打开该文件夹应该能看到 `manifest.json`。
+1. 在电脑上下载上方的手动安装 ZIP。解压后，把里面的 `chaci` 文件夹放到准备长期保留的位置。打开该文件夹应该能看到 `manifest.json`。
 2. 在桌面 Chrome 地址栏输入 `chrome://extensions`，打开右上角的「开发者模式」，点「加载已解压的扩展程序」，选择刚才含有 `manifest.json` 的文件夹。扩展列表会出现「插词」。
 3. 打开或刷新 ChatGPT 或 DeepSeek 的对话页面，在**消息输入框**输入 `/摘录要点`。出现「摘录三个要点」后按 Enter，草稿中就会写入「从给定文字摘出三个要点，每点保留一个支撑细节。」
 
@@ -52,10 +52,10 @@ npm test
 npm run build
 ```
 
-`build/` 会生成手动包与 `SHA256SUMS`。将其摘要与[随发行包附带的校验和](releases/0.18.2/SHA256SUMS)比对即可。校验已下载的 ZIP 时，将 ZIP 与校验和放在同一文件夹，在该目录运行 `shasum -a 256 -c SHA256SUMS`（macOS）或 `sha256sum -c SHA256SUMS`（Linux）。
+`build/` 会生成手动包与 `SHA256SUMS`。将其摘要与[随发行包附带的校验和](https://github.com/bingomu/chaci/releases/download/v0.18.2-github/SHA256SUMS)比对即可。校验已下载的 ZIP 时，将 ZIP 与校验和放在同一文件夹，在该目录运行 `shasum -a 256 -c SHA256SUMS`（macOS）或 `sha256sum -c SHA256SUMS`（Linux）。
 
 ## 署名与许可
 
-项目主许可证待权利人选定。构建工具 esbuild 使用 MIT 许可，原版权声明收录于[第三方许可](third-party/esbuild-LICENSE.md)。
+本项目采用 [MIT 许可证](LICENSE)，手动安装包内附有完整许可文本。构建工具 esbuild 使用 MIT 许可，原版权声明收录于[第三方许可](third-party/esbuild-LICENSE.md)。
 
 © 2026  Made by Genzo · [X](https://x.com/robinham) · [GitHub](https://github.com/bingomu)

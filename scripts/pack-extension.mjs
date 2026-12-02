@@ -41,7 +41,10 @@ try {
   await mkdir(join(runtime, "icons"), { recursive: true });
   for (const name of sources) await copyFile(join(extension, name), join(runtime, name));
   await copyFile(join(root, "public/privacy.html"), join(runtime, "privacy.html"));
-  const files = [...sources, "privacy.html", ...Object.keys(entries).map((key) => key + ".js")]
+  const licenseFiles = ["LICENSE", "third-party/esbuild-LICENSE.md"];
+  await mkdir(join(runtime, "third-party"), { recursive: true });
+  for (const name of licenseFiles) await copyFile(join(root, name), join(runtime, name));
+  const files = [...sources, "privacy.html", ...licenseFiles, ...Object.keys(entries).map((key) => key + ".js")]
     .map((name) => "chaci/" + name).sort();
 
   // Fix order, modes and timestamps. Stored entries avoid compressor version differences.
